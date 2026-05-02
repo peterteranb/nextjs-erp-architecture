@@ -56,7 +56,7 @@ Hemos construido un sistema ERP robusto capaz de evitar colisiones de inventario
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/aquadrill-erp.git
+   git clone <repository-url>
    cd aquadrill-erp
    ```
 
@@ -89,41 +89,23 @@ Hemos construido un sistema ERP robusto capaz de evitar colisiones de inventario
 
 - **KPIs en Tiempo Real**: Cotizaciones pendientes, gastos operativos, stock crítico
 - **Alertas de Stock**: Notificaciones automáticas cuando ítems bajan del mínimo
- - **Filtros Avanzados**: Búsqueda por cliente, estado, fecha (Completado)
+- **Filtros Avanzados**: Búsqueda dinámica por cliente, estado y fecha integrada con la URL (Server-Side URL Params).
 - **Historial Reciente**: Últimas cotizaciones con navegación rápida
 
-## 🛠️ Development
+## 🛠️ Estándares de Desarrollo & Flujo Interno
 
-### Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-
-### Database Management
-
-```bash
-# Generate Prisma client
-npx prisma generate
-
-# Push schema changes
-npx prisma db push
-
-# View database
-npx prisma studio
-
-# Reset and seed
-npx prisma migrate reset
-```
+Aunque el código es privado, el desarrollo del sistema sigue estrictos estándares de la industria:
+- **Database Schema Management:** Migraciones controladas y tipado seguro end-to-end generado dinámicamente con Prisma Client.
+- **Seguridad:** Hashing de contraseñas con `bcryptjs`, protección de rutas con Next.js Middleware y validación de roles (RBAC).
+- **Rendimiento:** Componentes de React renderizados en el servidor (SSR) por defecto, delegando al cliente únicamente los componentes interactivos para minimizar el JavaScript (hydration).
 
 ## 🗺️ Roadmap
 
-- [ ] **Autenticación JWT/NextAuth**: Sistema de login seguro con roles
-- [ ] **API REST**: Endpoints para integraciones externas
-- [ ] **Reportes Automatizados**: Generación de reportes PDF programados
-- [ ] **Notificaciones Push**: Alertas en tiempo real vía WebSockets
-- [ ] **Multi-tenancy**: Soporte para múltiples empresas
+- [x] **Autenticación y Seguridad**: Sistema de login seguro con Middleware, encriptación Bcrypt y control de roles (RBAC).
+- [x] **Reportes Automatizados**: Generación de reportes PDF (Ventas, Gastos, Inventario) con endpoints preparados para Cron Jobs.
+- [x] **API REST Básica**: Endpoints seguros para lectura de datos externos.
+- [ ] **Multi-tenancy (V2.0)**: Arquitectura base para soportar múltiples empresas inquilinas sin mezcla de datos.
+- [ ] **WebSockets (V2.0)**: Notificaciones push en tiempo real para alertas de stock crítico.
 
 ## Distribution Notice (Portafolio)
 
